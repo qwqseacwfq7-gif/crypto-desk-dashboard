@@ -1,0 +1,15 @@
+<!-- /markets의 BTC/USDT 카드 아래 또는 마이크론 시나리오 근처에 붙여 넣으세요. -->
+<iframe id="crypto-desk-frame" src="/crypto.html?embed=1" title="BTC·ETH 상세 대시보드 및 비트코인 시나리오"
+  style="display:block;width:100%;height:960px;border:0;border-radius:12px;color-scheme:dark" loading="lazy"></iframe>
+<p><a href="/crypto.html">BTC·ETH 대시보드 전체 화면에서 열기</a></p>
+<script>
+(() => {
+  const frame = document.getElementById("crypto-desk-frame");
+  window.addEventListener("message", (event) => {
+    if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+    const value = event.data;
+    if (value?.type !== "crypto-desk-height" || !Number.isInteger(value.height)) return;
+    if (value.height >= 350 && value.height <= 12000) frame.style.height = value.height + "px";
+  });
+})();
+</script>

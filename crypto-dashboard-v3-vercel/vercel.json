@@ -1,0 +1,15 @@
+{
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/crypto.html"
+    },
+    {
+      "source": "/crypto",
+      "destination": "/crypto.html"
+    }
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null
+}
